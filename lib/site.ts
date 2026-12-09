@@ -38,7 +38,7 @@ export const media = {
   heroPoster: "/media/hero-poster.jpg",
   /** immersive image behind the hero card (desktop card view only) */
   heroBackdrop: "/media/hero-backdrop.jpg",
-  /** portrait shown beside the About copy */
+  /** portrait used on the portfolio homepage */
   profile: "/media/profile.jpg",
 }
 
@@ -49,17 +49,12 @@ export const profile = {
   role: "Full-stack Developer",
   headline: "Computer Science student, Faculty of Information Technology.",
   heroTitle: "From schema to the last pixel",
-  /** Carried over from the Port config. Nothing renders these two today. */
   status: "Open to internships",
   education: "CS · Year 3 — Faculty of IT",
   location: "Bangkok, TH",
   coordinates: "13.7563° N · 100.5018° E",
   /**
-   * Every contact affordance on the site points here: the form's `mailto:`, the
-   * email card, and the header's mail icon. All three render only while this is
-   * a non-empty string — emptying it removes them rather than shipping a link
-   * to nowhere, which is why the contact section still holds together on the
-   * social links alone.
+   * The contact form and direct email link render when this address is set.
    */
   email: "peeraphat.chompoo@gmail.com",
   github: "https://github.com/Peera-27",

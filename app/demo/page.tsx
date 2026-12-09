@@ -1,31 +1,35 @@
 import type { Metadata } from "next"
+import Link from "next/link"
+import { ArrowLeft } from "lucide-react"
 
+import { SmoothScroll } from "@/components/site/smooth-scroll"
 import ScrollLockedVideoHero from "@/components/ui/scroll-locked-video-hero"
-import { media, projects } from "@/lib/site"
+import { media, profile, projects } from "@/lib/site"
 
-/**
- * Kept as a workbench, not as a page of the site: nothing links here, so the
- * only way in is by typing the URL. `robots` keeps it out of search results and
- * out of `sitemap.ts` — a stray hero with no nav around it is not what should
- * come up when someone searches the name.
- */
 export const metadata: Metadata = {
   title: "Hero demo",
   robots: { index: false, follow: false },
 }
 
-/**
- * The component on its own, nothing else on the page — the equivalent of the
- * `demo.tsx` in the integration brief. Useful for tweaking the hero without
- * scrolling past the rest of the site.
- */
 export default function DemoOne() {
   return (
-    <ScrollLockedVideoHero
-      videoSrc={media.heroVideo}
-      posterSrc={media.heroPoster}
-      backgroundSrc={media.heroBackdrop}
-      projects={projects}
-    />
+    <>
+      <header className="demo-header wrap">
+        <Link href="/" className="text-link"><ArrowLeft size={18} aria-hidden="true" />Back to portfolio</Link>
+        <span className="kicker">Hero demo</span>
+      </header>
+      <main className="demo-page">
+        <SmoothScroll>
+          <ScrollLockedVideoHero
+            title={profile.heroTitle}
+            eyebrow={profile.role}
+            videoSrc={media.heroVideo}
+            posterSrc={media.heroPoster}
+            backgroundSrc={media.heroBackdrop}
+            projects={projects}
+          />
+        </SmoothScroll>
+      </main>
+    </>
   )
 }

@@ -1,9 +1,8 @@
 # Portfolio — Peeraphat Chompoosi
 
 A personal portfolio built with **Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · shadcn/ui project structure**.
-The hero is the `scroll-locked-video-hero` component, with the upstream music track list re-cast as a project deck.
-The rest of the site is a terminal-flavoured layout: mono paths, a Bebas Neue display face, Lenis smooth scroll, and
-GSAP for the line-by-line text reveals and the pinned horizontal project ribbon.
+The homepage is a single WebGL environment with 3D scenes for the introduction, projects, About,
+Skills and Contact. The video hero and its project deck live on the separate `/demo` route.
 
 ---
 
@@ -20,8 +19,8 @@ bun start
 versions this was built against. npm works too — just don't commit the `package-lock.json` it writes, because two
 lockfiles leave the build platform to guess which one it should trust.
 
-- `/` — the full site (hero + about + projects + skills + contact)
-- `/demo` — the hero on its own, nothing else (the equivalent of `demo.tsx` in the brief), useful while tuning it.
+- `/` — the full site (hero + projects + about + skills + contact)
+- `/demo` — the interactive video hero with a link back to the portfolio.
   Nothing links to it and it is `noindex` + disallowed in `robots.txt`, so it stays a workbench rather than a page of the site
 
 ---
@@ -42,7 +41,7 @@ rather than to something broken:
 |---|---|---|
 | `href` | the repo button | button omitted — used by **Buffa**, whose repo is private, because a link that 404s for every visitor is worse than no link |
 | `demo` | the **live** button | button omitted — an unfilled slot ships nothing rather than a link to nowhere |
-| `status` | a small badge | no badge — so a finished solo project carries no extra chrome |
+| `status` | a note alongside the project category and year | no status note |
 
 `status` describes how a project stands rather than what it is: **Albion Online Database** is a `collab`
 (26 of that repository's 121 commits), **Buffa** is `in development`.
@@ -50,9 +49,8 @@ rather than to something broken:
 Adding or removing a project is a `lib/site.ts` edit and nothing else — the Projects section and the hero
 deck both read the same array, and the section heading carries no count to keep in sync.
 
-`profile.email` is intentionally blank, matching the Port config. While it is empty the contact section drops
-the mail form and the email card and lets the social links carry the section, and the header hides its mail
-icon — nothing points at an empty `mailto:`. Fill the field in and all three come back on their own.
+When `profile.email` is set, the contact section shows an email link and a form that sends messages to that address
+through Resend. If the address is empty, the contact section shows the social links.
 
 ```ts
 export const media = {
@@ -101,17 +99,16 @@ ffmpeg -i SOURCE.mp4   -vf "scale=1920:-2:flags=lanczos,eq=contrast=1.20:brightn
 app/
   layout.tsx          metadata / SEO / theme colour
   page.tsx            assembles the whole page
-  demo/page.tsx       the hero alone
-  globals.css         shadcn CSS variables + the Tailwind v4 theme
-  icon.svg            favicon
+  demo/page.tsx       interactive video hero demo
+  globals.css         portfolio design tokens and responsive styles
+  icon.png            favicon
 components/
   ui/                 ← primitive components (where shadcn puts things)
     scroll-locked-video-hero.tsx
   site/               ← pieces specific to this site
     site-nav.tsx  about.tsx  projects.tsx  skills.tsx  contact.tsx
     site-footer.tsx  section.tsx
-    smooth-scroll.tsx   Lenis + GSAP ticker, and anchor links routed through it
-    reveal.tsx          SplitText line reveal on scroll
+    smooth-scroll.tsx   Lenis and GSAP ticker for the video demo
 lib/
   site.ts             all site content
   utils.ts            cn() = clsx + tailwind-merge
@@ -221,11 +218,15 @@ announcing the selected project (debounced 400ms so a fast flick does not fire p
 
 ## Deploy
 
-Every route is static (`○ Static`), so Vercel / Netlify / Cloudflare Pages all work as-is.
+The contact form uses a Next.js server route (`POST /api/contact`). Deploy with Next.js server support enabled.
 
 ```bash
 bun run build && bun start
 ```
+
+Set `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` in the host’s environment, or in `.env.local` for local development.
+Use a sender on a verified domain in Resend. The `onboarding@resend.dev` test sender can only send to the email
+address registered on the Resend account. [Resend sender requirements](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain)
 
 **Set `NEXT_PUBLIC_SITE_URL` to the final domain.** `metadataBase`, `robots.txt` and `sitemap.xml` all read it through
 `siteUrl` in `lib/site.ts`. On Vercel it falls back to the production domain the platform injects, so the site is
@@ -234,30 +235,15 @@ and no scraper can fetch it.
 
 ## Type
 
-Three faces, self-hosted through `next/font`, matching the reference site:
-
-| Role | Face | Used for |
-|---|---|---|
-| display | **Bebas Neue** | every `h1`/`h2`/`h3`, set uppercase in `globals.css` |
-| body | **DM Sans** | prose |
-| mono | **Geist Mono** | `~/paths`, eyebrows, tags, meta, readouts, the contact form |
-
-They are exposed as `--ff-display` / `--ff-body` / `--ff-mono` on `<html>`, then mapped onto Tailwind's
-`font-display` / `font-sans` / `font-mono` utilities in `@theme`. The names differ on purpose: a `--font-display`
-entry inside `@theme` *is* the `font-display` utility, so pointing it at a `--font-display` of our own would make the
-variable reference itself.
-
-The hero reads `var(--ff-body)` and friends directly rather than using Tailwind classes, because it styles itself
-inline and has to survive being dropped into a project with no Tailwind at all.
+The site uses a system sans-serif for headings and body copy, with a monospace face for small labels.
+The video hero reads the same `--ff-display`, `--ff-body` and `--ff-mono` variables.
 
 ---
 
 ## Colour
 
-The base is **Deep Ink** — `#0a0a09`, a near-black with a faint warm cast rather than a blue one.
-Pulling the blue out of the ground is the point: it leaves cyan `#74b9f1` and amber `#f3724c` as the
-only colour anywhere, so they read as signal instead of competing with a navy that was already
-halfway to cyan.
+The portfolio uses warm black `#171615`, cream `#f3efe7` and red `#ff604b`.
+The video demo uses its own HSL background tokens and cyan and amber controls.
 
 Two things do **not** follow the CSS variables and have to be edited by hand if the palette changes
 again:
@@ -327,16 +313,10 @@ motion bound to input, which is the thing reduced motion is asking to be spared.
 
 ## Motion
 
-| Effect | How |
-|---|---|
-| Smooth scroll | Lenis, driven by the GSAP ticker so ScrollTrigger shares its clock |
-| In-page links | Intercepted and handed to `lenis.scrollTo` — a native jump would desync Lenis |
-| Text reveal | GSAP `SplitText` (`mask: "lines"`), split only after `document.fonts.ready` so line breaks are measured against the real face |
-| Project ribbon | A pinned ScrollTrigger translating the track horizontally, with `invalidateOnRefresh` so a resize re-measures |
-
-Every one of these degrades to something usable: the reveal never hides text from CSS, the ribbon is a plain
-`overflow-x: auto` strip until GSAP actually pins it, and `prefers-reduced-motion` skips Lenis, the reveals and the
-pinning altogether.
+The homepage uses one fixed WebGL canvas, a shared camera and lighting, and chapter-specific meshes.
+Scrolling moves through the gallery. The playback control pauses 3D motion, and the browser pauses drawing
+when the tab is hidden. Devices without WebGL display stills. Navigation, project disclosures and the
+contact form are native HTML controls. Both routes respect `prefers-reduced-motion`.
 
 ## Stack
 

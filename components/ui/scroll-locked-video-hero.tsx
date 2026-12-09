@@ -767,15 +767,8 @@ export default function ScrollLockedVideoHero({
     </div>
   )
 
-  // The site header is 64px tall and fixed. Reserving that height here, rather
-  // than nudging the title down with a top offset, is what stops the two from
-  // ever sharing a row.
-  //
-  // 80 is the clearance the rest of the site uses too — `scroll-mt-20` on every
-  // section, the anchor offset in SmoothScroll, and the pin start on the project
-  // ribbon. Compact needs more because the title drops below the icon cluster
-  // rather than sitting beside it.
-  const NAV_CLEARANCE = isCompact ? 92 : 80
+  // Reserve a row for the theme and sound controls above the heading.
+  const NAV_CLEARANCE = 80
 
   /**
    * Everything behind the content: the video (or the minimal backdrop) plus the
@@ -1062,14 +1055,14 @@ export default function ScrollLockedVideoHero({
         <div
           style={{
             position: "absolute",
-            top: "clamp(76px, 11vh, 108px)",
+            top: 18,
             right: 14,
             zIndex: 21,
             display: "flex",
             gap: 8,
           }}
         >
-          {buttonCluster(34, false)}
+          {buttonCluster(44, false)}
         </div>
       </section>
     )
