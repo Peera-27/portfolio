@@ -13,6 +13,10 @@
 # testing
 /coverage
 
+# local browser verification
+/.portfolio-captures/
+/.taste-skill/
+
 # next.js
 /.next/
 /out/

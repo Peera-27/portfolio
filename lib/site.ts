@@ -87,7 +87,7 @@ export const about = [
  * "live" button only when its `demo` is a non-empty string, so emptying one
  * leaves the button off rather than shipping a link to nowhere.
  */
-export const projects: Project[] = [
+export const projects: (Project & { screenshot?: string })[] = [
   {
     id: "dreamviz",
     title: "DreamViz AI",
@@ -104,6 +104,7 @@ export const projects: Project[] = [
     ],
     href: "https://github.com/Peera-27/dreamviz",
     demo: "https://dreamviz.vercel.app/",
+    screenshot: "/media/dreamviz.webp",
     colorA: "#8fa8ff",
     colorB: "#2c1a5c",
   },
@@ -123,6 +124,7 @@ export const projects: Project[] = [
     ],
     href: "https://github.com/Peera-27/TinnerApp",
     demo: "https://tinnerapp.onrender.com/",
+    screenshot: "/media/tinnerapp.webp",
     colorA: "#ff7a9c",
     colorB: "#5c1830",
   },
@@ -163,8 +165,20 @@ export const projects: Project[] = [
     href: "https://github.com/Peera-27/chef_kub",
     // Taken from the repository's own homepage field. Replace if it moves.
     demo: "https://chef-kub.crbrsonline.workers.dev/",
+    screenshot: "/media/chef-kub.webp",
     colorA: "#5cd0ff",
     colorB: "#0e3a56",
+  },
+  {
+    id: "dti-smartlern",
+    title: "DTI SmartLern",
+    subtitle: "A website for browsing short courses",
+    kind: "Education",
+    description: "The DTI-UTC training portal lets visitors browse and search short courses, read program information and find answers to common questions.",
+    demo: "https://dti-smartlern.vercel.app/",
+    screenshot: "/media/dti-smartlern.webp",
+    colorA: "#a2c9fc",
+    colorB: "#262665",
   },
   {
     id: "buffa",

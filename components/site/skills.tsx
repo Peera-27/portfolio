@@ -1,5 +1,4 @@
 import { Section } from "./section"
-import { ScenePanel } from "./scene-panel"
 import { skillGroups } from "@/lib/site"
 
 export function Skills() {
@@ -7,8 +6,7 @@ export function Skills() {
     <Section id="skills" className="skills-section">
       <div className="skills-copy">
         <div className="section-heading">
-          <p className="kicker">Skills</p>
-          <h2 id="skills-title" className="section-title">What I work with<span className="red">.</span></h2>
+          <h2 id="skills-title" className="section-title">My toolkit<span className="red">.</span></h2>
         </div>
         <dl className="skill-list">
           {skillGroups.map(({ title, items }) => (
@@ -19,7 +17,6 @@ export function Skills() {
           ))}
         </dl>
       </div>
-      <ScenePanel chapter="skills" />
     </Section>
   )
 }

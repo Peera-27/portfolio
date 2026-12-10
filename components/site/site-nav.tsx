@@ -14,7 +14,7 @@ export function SiteNav() {
       <header className="site-header">
         <nav className="wrap site-nav" aria-label="Main navigation">
           <a href="#top" className="wordmark" aria-label={`${profile.nameEn} home`}>
-            {profile.nickname.toLowerCase()}<span>.</span>
+            <span className="wordmark-icon" aria-hidden="true">P</span>{profile.nickname}<span className="wordmark-period">.</span>
           </a>
           <ul className="nav-links">
             {links.map(({ href, label }) => <li key={href}><a href={href}>{label}</a></li>)}

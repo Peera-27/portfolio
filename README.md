@@ -1,8 +1,8 @@
 # Portfolio — Peeraphat Chompoosi
 
 A personal portfolio built with **Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · shadcn/ui project structure**.
-The homepage is a single WebGL environment with 3D scenes for the introduction, projects, About,
-Skills and Contact. The video hero and its project deck live on the separate `/demo` route.
+The homepage opens with a featured project and a gallery of live-site screenshots with expandable details.
+The video hero and its project deck live on `/demo`.
 
 ---
 
@@ -34,7 +34,7 @@ The profile and skills are kept in sync with [`app/config.ts`](https://github.co
 repo, which is the source of truth for them. The per-project copy is written here, because neither GitHub
 descriptions nor that config carry any.
 
-Five projects are shown. Each can carry three optional fields, and every one of them degrades to nothing
+Projects can carry these optional fields, each of which degrades to nothing
 rather than to something broken:
 
 | Field | Renders | When absent |
@@ -42,6 +42,7 @@ rather than to something broken:
 | `href` | the repo button | button omitted — used by **Buffa**, whose repo is private, because a link that 404s for every visitor is worse than no link |
 | `demo` | the **live** button | button omitted — an unfilled slot ships nothing rather than a link to nowhere |
 | `status` | a note alongside the project category and year | no status note |
+| `screenshot` | a live-site capture from `public/media/`, shown in the homepage gallery | a text project entry |
 
 `status` describes how a project stands rather than what it is: **Albion Online Database** is a `collab`
 (26 of that repository's 121 commits), **Buffa** is `in development`.
@@ -313,10 +314,10 @@ motion bound to input, which is the thing reduced motion is asking to be spared.
 
 ## Motion
 
-The homepage uses one fixed WebGL canvas, a shared camera and lighting, and chapter-specific meshes.
-Scrolling moves through the gallery. The playback control pauses 3D motion, and the browser pauses drawing
-when the tab is hidden. Devices without WebGL display stills. Navigation, project disclosures and the
-contact form are native HTML controls. Both routes respect `prefers-reduced-motion`.
+The homepage uses CSS for its entrance and scroll effects. Its featured project responds to mouse
+position, and the work introduction stays in view as the screenshots spread out on larger screens.
+Navigation, project disclosures and the contact form use native HTML controls. Both routes respect
+`prefers-reduced-motion`.
 
 ## Stack
 

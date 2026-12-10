@@ -3,7 +3,6 @@
 import { ArrowUpRight } from "lucide-react"
 import { useState } from "react"
 import { Section } from "./section"
-import { ScenePanel } from "./scene-panel"
 import { profile, socials } from "@/lib/site"
 
 const fields = [
@@ -73,7 +72,6 @@ export function Contact() {
           <h2 id="contact-title" className="section-title">Let’s work<br /> together<span className="red">.</span></h2>
           <p>I’m open to internships and freelance work.</p>
         </div>
-        <ScenePanel chapter="contact" />
       </div>
       <div className="contact-content">
         {profile.email && <MailForm />}
